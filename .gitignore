@@ -1,0 +1,8 @@
+model/
+*.zip
+*.safetensors
+legal_env/
+venv/
+__pycache__/
+*.pyc
+.env

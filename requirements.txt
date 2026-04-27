@@ -1,0 +1,19 @@
+pandas
+numpy
+tqdm
+scikit-learn
+
+# NLP
+transformers
+datasets
+
+# PyTorch (CPU first)
+torch
+
+# Explainability
+shap
+
+# PDF/OCR
+pymupdf
+python-docx
+pytesseract

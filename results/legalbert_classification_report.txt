@@ -1,0 +1,26 @@
+                             precision    recall  f1-score   support
+
+            Anti-Assignment       0.95      0.82      0.88        95
+               Audit Rights       0.96      0.92      0.94       106
+          Change Of Control       0.71      0.78      0.74        41
+        Covenant Not To Sue       0.91      0.69      0.78        29
+                Exclusivity       0.80      0.68      0.74        57
+              Governing Law       0.97      1.00      0.98        65
+               IP Ownership       0.89      0.86      0.88        58
+                  Insurance       1.00      0.99      0.99        95
+              License Grant       0.86      0.93      0.90       149
+    Limitation of Liability       0.95      0.94      0.94       108
+         Minimum Commitment       0.84      0.89      0.86        53
+                Non-Compete       0.70      0.88      0.78        32
+                      Other       0.83      0.83      0.83       223
+  Post-Termination Services       0.83      0.89      0.86        70
+     Revenue/Profit Sharing       0.90      0.98      0.94        55
+     Right of First Refusal       0.87      0.78      0.82        59
+           Term and Renewal       0.97      0.96      0.96        92
+Termination For Convenience       0.79      0.91      0.85        33
+         Volume Restriction       0.62      0.67      0.65        15
+          Warranty Duration       0.97      0.94      0.96        34
+
+                   accuracy                           0.88      1469
+                  macro avg       0.87      0.87      0.86      1469
+               weighted avg       0.89      0.88      0.88      1469

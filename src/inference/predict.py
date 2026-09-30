@@ -1,70 +1,52 @@
-import torch
+import os
 import numpy as np
-import re
+import torch
 from transformers import AutoTokenizer, AutoModelForSequenceClassification
+from src.utils.text import split_clauses
 
 # =============================
 # Load model
 # =============================
-MODEL_NAME = "model/legal_model"
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+MODEL_DIR = os.path.join(ROOT, "model", "legal_model")
 
-tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME)
-model = AutoModelForSequenceClassification.from_pretrained(MODEL_NAME)
+tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
+model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)
 
 model.eval()
 
-# =============================
-# Label mapping
-# =============================
-id2label = {
-    0: "Confidentiality",
-    1: "Legal",
-    2: "Liability",
-    3: "Payment",
-    4: "Termination"
-}
+# Label names are saved in the model config during training
+id2label = model.config.id2label
+OTHER_LABEL = "Other"
+
 
 # =============================
-# Predict clause
+# Predict clauses
 # =============================
-# def predict_clause(text):
-#     inputs = tokenizer(
-#         text,
-#         return_tensors="pt",
-#         truncation=True,
-#         padding=True,
-#         max_length=256
-#     )
+def predict_probs(texts, batch_size=32):
+    all_probs = []
 
-#     with torch.no_grad():
-#         outputs = model(**inputs)
+    for i in range(0, len(texts), batch_size):
+        inputs = tokenizer(
+            texts[i:i + batch_size],
+            return_tensors="pt",
+            truncation=True,
+            padding=True,
+            max_length=256
+        )
 
-#     probs = torch.softmax(outputs.logits, dim=1).numpy()[0]
+        with torch.no_grad():
+            outputs = model(**inputs)
 
-#     pred_idx = np.argmax(probs)
-#     confidence = probs[pred_idx]
+        all_probs.append(torch.softmax(outputs.logits, dim=1).numpy())
 
-#     label = id2label[pred_idx]
-
-#     return label, confidence
-
+    return np.concatenate(all_probs)
 
 
 def predict_clause(text):
-    inputs = tokenizer(
-        text,
-        return_tensors="pt",
-        truncation=True,
-        padding=True,
-        max_length=256
-    )
+    probs = predict_probs([text])[0]
 
-    with torch.no_grad():
-        outputs = model(**inputs)
-
-    probs = torch.softmax(outputs.logits, dim=1).numpy()[0]
-
-    pred_idx = np.argmax(probs)
+    pred_idx = int(np.argmax(probs))
     confidence = probs[pred_idx]
     label = id2label[pred_idx]
 
@@ -74,119 +56,6 @@ def predict_clause(text):
 # =============================
 # Risk scoring
 # =============================
-# def get_risk(confidence):
-#     if confidence > 0.95:
-#         return "High"
-#     elif confidence > 0.75:
-#         return "Medium"
-#     else:
-#         return "Low"
-
-
-
-# import re
-
-# def get_risk(clause, category, confidence):
-#     clause = clause.lower()
-
-#     risk_score = 0
-
-#     # =============================
-#     # 🔹 Confidence contribution
-#     # =============================
-#     if confidence > 0.9:
-#         risk_score += 2
-#     elif confidence > 0.75:
-#         risk_score += 1
-
-#     # =============================
-#     # 🔹 High-risk keywords
-#     # =============================
-#     high_risk_patterns = [
-#         r"terminate immediately",
-#         r"without notice",
-#         r"not liable",
-#         r"no liability",
-#         r"unlimited liability",
-#         r"under any circumstances",
-#         r"indemnify",
-#         r"penalty",
-#         r"breach",
-#     ]
-
-#     for pattern in high_risk_patterns:
-#         if re.search(pattern, clause):
-#             risk_score += 2
-
-#     # =============================
-#     # 🔹 Medium-risk keywords
-#     # =============================
-#     medium_risk_patterns = [
-#         r"terminate",
-#         r"liability",
-#         r"payment",
-#         r"delay",
-#         r"damages",
-#     ]
-
-#     for pattern in medium_risk_patterns:
-#         if re.search(pattern, clause):
-#             risk_score += 1
-
-#     # =============================
-#     # 🔹 Category weighting (light)
-#     # =============================
-#     if category in ["Liability", "Termination"]:
-#         risk_score += 1
-
-
-
-# def get_risk_from_probs(probs, category):
-#     max_prob = max(probs)
-#     sorted_probs = sorted(probs, reverse=True)
-
-#     # Confidence gap (uncertainty measure)
-#     gap = sorted_probs[0] - sorted_probs[1]
-
-#     score = 0
-
-#     # 🔹 High confidence
-#     if max_prob > 0.9:
-#         score += 2
-#     elif max_prob > 0.75:
-#         score += 1
-
-#     # 🔹 Uncertainty (small gap = risky)
-#     if gap < 0.2:
-#         score += 1
-
-#     # 🔹 Category importance
-#     if category in ["Liability", "Termination"]:
-#         score += 1
-
-#     if score >= 3:
-#         return "High"
-#     elif score == 2:
-#         return "Medium"
-#     else:
-#         return "Low"
-
-
-
-
-#     # =============================
-#     # 🔹 Final decision
-#     # =============================
-#     if risk_score >= 4:
-#         return "High"
-#     elif risk_score >= 2:
-#         return "Medium"
-#     else:
-#         return "Low"
-
-
-
-
 def get_risk_from_probs(probs, category, clause):
     clause = clause.lower()
 
@@ -241,11 +110,11 @@ def get_risk_from_probs(probs, category, clause):
     # =============================
     # 🔹 Category influence (very light)
     # =============================
-    if category == "Liability":
+    if category == "Limitation of Liability":
         score += 1
 
     # =============================
-    # 🔥 FINAL THRESHOLDS (KEY FIX)
+    # 🔥 FINAL THRESHOLDS
     # =============================
     if score >= 4:
         return "High"
@@ -255,76 +124,53 @@ def get_risk_from_probs(probs, category, clause):
         return "Low"
 
 
+# =============================
+# Key words
+# =============================
+def get_important_words(text, top_k=5):
+    words = text.split()
+    if len(words) < 2:
+        return words
+
+    full_probs = predict_probs([text])[0]
+    pred_idx = int(np.argmax(full_probs))
+
+    # Remove one word at a time and measure how much the predicted class loses
+    masked = [" ".join(words[:i] + words[i + 1:]) for i in range(len(words))]
+    masked_probs = predict_probs(masked)[:, pred_idx]
+    impact = full_probs[pred_idx] - masked_probs
+
+    top = np.argsort(impact)[::-1][:top_k]
+    return [words[i] for i in top]
 
 
 # =============================
-# Clause splitting
+# MAIN FUNCTION
 # =============================
-def split_clauses(text):
-    clauses = re.split(r'\n|\.|;', text)
-    return [c.strip() for c in clauses if len(c.strip()) > 30]
-
-
-# =============================
-# MAIN FUNCTION (IMPORTANT)
-# =============================
-# def audit_document(text):
-#     clauses = split_clauses(text)
-
-#     report = []
-
-#     for clause in clauses:
-#         label, confidence = predict_clause(clause)
-#         risk = get_risk(clause, label, confidence)
-
-#         report.append({
-#             "clause": clause,
-#             "category": label,
-#             "risk": risk,
-#             "confidence": float(confidence)
-#         })
-
-#     return report
-
-
-
 def audit_document(text):
     clauses = split_clauses(text)
+    if not clauses:
+        return []
+
+    all_probs = predict_probs(clauses)
 
     report = []
 
-    for clause in clauses:
-        label, confidence, probs = predict_clause(clause)
+    for clause, probs in zip(clauses, all_probs):
+        pred_idx = int(np.argmax(probs))
+        label = id2label[pred_idx]
 
         risk = get_risk_from_probs(probs, label, clause)
 
-        important_words = get_important_words(clause)
+        # Key words are only worth computing for recognised clause types
+        important_words = [] if label == OTHER_LABEL else get_important_words(clause)
 
         report.append({
             "clause": clause,
             "category": label,
             "risk": risk,
-            "confidence": float(confidence),
+            "confidence": float(probs[pred_idx]),
             "keywords": important_words
         })
 
     return report
-
-
-def get_important_words(text, top_k=5):
-    words = text.split()
-    scores = []
-
-    for word in words:
-        masked = text.replace(word, "")
-
-        _, _, probs_full = predict_clause(text)
-        _, _, probs_masked = predict_clause(masked)
-
-        impact = max(probs_full) - max(probs_masked)
-        scores.append((word, impact))
-
-    # sort by impact
-    scores = sorted(scores, key=lambda x: x[1], reverse=True)
-
-    return [w for w, _ in scores[:top_k]]

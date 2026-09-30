@@ -1,6 +1,13 @@
+import html
+import os
+import sys
+
+# Make "src" importable when the app is started with: streamlit run src/app.py
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 import streamlit as st
-from inference.predict import audit_document
-import fitz  # PyMuPDFR
+from src.inference.predict import audit_document, OTHER_LABEL
+import pymupdf
 import pandas as pd
 
 st.set_page_config(page_title="Legal Auditing AI", layout="wide")
@@ -36,7 +43,7 @@ elif mode == "Upload PDF":
     uploaded_file = st.file_uploader("Upload PDF", type=["pdf"])
 
     if uploaded_file is not None:
-        pdf = fitz.open(stream=uploaded_file.read(), filetype="pdf")
+        pdf = pymupdf.open(stream=uploaded_file.read(), filetype="pdf")
         text = ""
 
         for page in pdf:
@@ -48,12 +55,13 @@ elif mode == "Upload PDF":
 # 🔹 HELPER
 # =============================
 def highlight_words(text, words):
-    for w in words:
-        text = text.replace(
-            w,
-            f"<span style='background-color: yellow; font-weight:bold;'>{w}</span>"
-        )
-    return text
+    # Work word by word, so a highlight never lands inside HTML added for another word
+    words = set(words)
+    return " ".join(
+        f"<span style='background-color: yellow; font-weight:bold;'>{html.escape(w)}</span>"
+        if w in words else html.escape(w)
+        for w in text.split()
+    )
 
 
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
@@ -89,12 +97,17 @@ def generate_pdf(results):
 # =============================
 # 🔹 ANALYSIS
 # =============================
+show_other = st.checkbox("Also show text that is not one of the clause types (Other)", value=False)
+
 if st.button("🚀 Analyze Document"):
 
     if text.strip() == "":
         st.warning("Please provide input")
     else:
         results = audit_document(text)
+
+        if not show_other:
+            results = [r for r in results if r["category"] != OTHER_LABEL]
 
         # =============================
         # 🔥 SUMMARY DASHBOARD

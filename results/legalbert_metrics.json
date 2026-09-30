@@ -1,0 +1,17 @@
+{
+  "model": "nlpaueb/legal-bert-base-uncased",
+  "epochs": 4,
+  "learning_rate": 2e-05,
+  "batch_size": 16,
+  "max_length": 256,
+  "val": {
+    "accuracy": 0.8588684043229498,
+    "macro_f1": 0.8376794341843846,
+    "weighted_f1": 0.8584519688551964
+  },
+  "test": {
+    "accuracy": 0.8835942818243703,
+    "macro_f1": 0.8639078750548583,
+    "weighted_f1": 0.883501429026334
+  }
+}

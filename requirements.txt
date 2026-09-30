@@ -6,6 +6,7 @@ scikit-learn
 # NLP
 transformers
 datasets
+accelerate
 
 # PyTorch (CPU first)
 torch

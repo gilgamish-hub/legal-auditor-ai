@@ -8,7 +8,9 @@ from src.utils.text import split_clauses
 # Load model
 # =============================
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-MODEL_DIR = os.path.join(ROOT, "model", "legal_model")
+
+# A local folder by default; set LEGAL_MODEL to a Hugging Face model id to download it instead
+MODEL_DIR = os.environ.get("LEGAL_MODEL", os.path.join(ROOT, "model", "legal_model"))
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
 model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)

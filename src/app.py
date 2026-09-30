@@ -26,14 +26,27 @@ Analyze contracts, detect risks, and understand clauses instantly
 # =============================
 # 🔹 INPUT MODE
 # =============================
-mode = st.radio("Choose Input Method:", ["Paste Text", "Upload PDF"])
+SAMPLE_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "sample_contract.txt")
+
+mode = st.radio("Choose Input Method:", ["Sample Contract", "Paste Text", "Upload PDF"])
 
 text = ""
 
 # =============================
+# 🔹 SAMPLE CONTRACT
+# =============================
+if mode == "Sample Contract":
+    with open(SAMPLE_PATH, encoding="utf-8") as f:
+        text = f.read()
+
+    st.caption("An endorsement agreement from the CUAD test set (a contract the model never saw in training).")
+    with st.expander("Show contract text"):
+        st.text(text)
+
+# =============================
 # 🔹 TEXT INPUT
 # =============================
-if mode == "Paste Text":
+elif mode == "Paste Text":
     text = st.text_area("Enter contract text:", height=250)
 
 # =============================
@@ -104,7 +117,8 @@ if st.button("🚀 Analyze Document"):
     if text.strip() == "":
         st.warning("Please provide input")
     else:
-        results = audit_document(text)
+        with st.spinner("Classifying clauses... (about a minute for a full contract)"):
+            results = audit_document(text)
 
         if not show_other:
             results = [r for r in results if r["category"] != OTHER_LABEL]

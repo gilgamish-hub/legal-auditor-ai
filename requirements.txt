@@ -8,7 +8,8 @@ transformers
 datasets
 accelerate
 
-# PyTorch (CPU first)
+# PyTorch: the CPU build is enough for the app and much smaller
+--extra-index-url https://download.pytorch.org/whl/cpu
 torch
 
 # App

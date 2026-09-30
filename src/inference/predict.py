@@ -9,8 +9,11 @@ from src.utils.text import split_clauses
 # =============================
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-# A local folder by default; set LEGAL_MODEL to a Hugging Face model id to download it instead
-MODEL_DIR = os.environ.get("LEGAL_MODEL", os.path.join(ROOT, "model", "legal_model"))
+# Use model/legal_model if it exists, otherwise download the published model.
+# LEGAL_MODEL overrides both (a local path or a Hugging Face model id).
+LOCAL_MODEL = os.path.join(ROOT, "model", "legal_model")
+HUB_MODEL = "GILGAMISH/legal-auditor-legalbert"
+MODEL_DIR = os.environ.get("LEGAL_MODEL") or (LOCAL_MODEL if os.path.isdir(LOCAL_MODEL) else HUB_MODEL)
 
 tokenizer = AutoTokenizer.from_pretrained(MODEL_DIR)
 model = AutoModelForSequenceClassification.from_pretrained(MODEL_DIR)

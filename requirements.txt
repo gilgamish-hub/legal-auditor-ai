@@ -10,10 +10,10 @@ datasets
 # PyTorch (CPU first)
 torch
 
-# Explainability
-shap
+# App
+streamlit
+matplotlib
 
-# PDF/OCR
+# PDF reading and report export
 pymupdf
-python-docx
-pytesseract
+reportlab

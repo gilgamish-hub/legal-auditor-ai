@@ -2,6 +2,8 @@
 
 ### Contract clause classification with LegalBERT, trained on lawyer-annotated contracts
 
+**[Live demo](https://jatin-legal-auditor.streamlit.app)** · **[Model on Hugging Face](https://huggingface.co/GILGAMISH/legal-auditor-legalbert)**
+
 ---
 
 ## 🧠 Overview

@@ -17,7 +17,7 @@ COPY --chown=user data/sample_contract.txt data/sample_contract.txt
 
 # The trained model is downloaded from the Hugging Face Hub when the app starts.
 # To use a local copy instead, mount it and set LEGAL_MODEL to its path.
-ENV LEGAL_MODEL=HF_USERNAME/legal-auditor-legalbert
+ENV LEGAL_MODEL=GILGAMISH/legal-auditor-legalbert
 
 EXPOSE 7860
 CMD ["streamlit", "run", "src/app.py", "--server.port=7860", "--server.address=0.0.0.0"]

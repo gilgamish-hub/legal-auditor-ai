@@ -1,0 +1,75 @@
+Document-level check on whole contracts
+==========================================================================
+Raw contract text in, clause types out, compared with the CUAD annotations.
+Clause splitting is included here, unlike results/coverage_detection_report.txt.
+
+--------------------------------------------------------------------------
+CONTENT LICENSE AGREEMENT  (datacalltechnologies-20060918-sb.txt)
+  74 clauses  |  compared with 22 content license agreements  |  coverage score 78%
+  annotated clause types found: 7/7  (100%)
+    found        : Anti-Assignment, Audit Rights, Governing Law, License Grant, Post-Termination Services, Revenue/Profit Sharing, Term and Renewal
+    FALSE ALARMS : none
+    seen weakly  : none
+    extra        : Limitation of Liability
+    called missing: Change Of Control, Covenant Not To Sue, Exclusivity, Minimum Commitment, Right of First Refusal
+
+--------------------------------------------------------------------------
+DISTRIBUTOR AGREEMENT  (legacytechnologyholdings-inc-12-09-2005.txt)
+  72 clauses  |  compared with 27 distributor agreements  |  coverage score 85%
+  annotated clause types found: 8/9  (89%)
+    found        : Anti-Assignment, Exclusivity, Governing Law, Insurance, License Grant, Minimum Commitment, Post-Termination Services, Term and Renewal
+    FALSE ALARMS : none
+    seen weakly  : none
+    extra        : IP Ownership, Limitation of Liability, Non-Compete, Termination For Convenience, Warranty Duration
+    called missing: Audit Rights, Change Of Control, Revenue/Profit Sharing
+
+--------------------------------------------------------------------------
+SPONSORSHIP AGREEMENT  (prolonginternationalcorp-03-23-1998.txt)
+  82 clauses  |  compared with 29 sponsorship agreements  |  coverage score 85%
+  annotated clause types found: 4/5  (80%)
+    found        : Anti-Assignment, Governing Law, Insurance, Term and Renewal
+    FALSE ALARMS : none
+    seen weakly  : Exclusivity
+    extra        : Audit Rights, License Grant, Limitation of Liability, Non-Compete, Revenue/Profit Sharing, Volume Restriction
+    called missing: Covenant Not To Sue, Minimum Commitment
+
+--------------------------------------------------------------------------
+SERVICE AGREEMENT  (scoutcaminc-05-12-2020.txt)
+  34 clauses  |  compared with 20 service agreements  |  coverage score 71%
+  annotated clause types found: 5/5  (100%)
+    found        : Anti-Assignment, Governing Law, Non-Compete, Term and Renewal, Termination For Convenience
+    FALSE ALARMS : none
+    seen weakly  : none
+    extra        : Minimum Commitment, Post-Termination Services
+    called missing: Audit Rights, IP Ownership, License Grant, Limitation of Liability
+
+--------------------------------------------------------------------------
+ENDORSEMENT AGREEMENT  (sporthaleyinc-09-29-1997.txt)
+  48 clauses  |  compared with 23 endorsement agreements  |  coverage score 72%
+  annotated clause types found: 6/7  (86%)
+    found        : Anti-Assignment, Exclusivity, Governing Law, License Grant, Post-Termination Services, Term and Renewal
+    FALSE ALARMS : none
+    seen weakly  : Volume Restriction
+    extra        : Audit Rights, Revenue/Profit Sharing
+    called missing: IP Ownership, Insurance, Minimum Commitment, Non-Compete
+
+--------------------------------------------------------------------------
+SUPPLY AGREEMENT  (ultragenyxpharmaceuticalinc-12-23-2013.txt)
+  93 clauses  |  compared with 17 supply agreements  |  coverage score 51%
+  annotated clause types found: 5/5  (100%)
+    found        : Exclusivity, Governing Law, Limitation of Liability, Term and Renewal, Warranty Duration
+    FALSE ALARMS : none
+    seen weakly  : none
+    extra        : IP Ownership, License Grant
+    called missing: Anti-Assignment, Audit Rights, Insurance, Minimum Commitment, Post-Termination Services, Termination For Convenience, Volume Restriction
+
+==========================================================================
+Across 6 contracts and 38 annotated clause types:
+  found                  35  (92% recall)
+  reported missing        0  <- false alarms
+  seen below threshold    2  (reported as unconfirmed, not missing)
+  extra types found      18  (66% precision against the annotations)
+
+An 'extra' is not always wrong: the annotators marked what they were asked about,
+so a type they left unmarked can still be in the contract. False alarms are the
+unambiguous errors, because the lawyers did mark those types.

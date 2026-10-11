@@ -1,0 +1,51 @@
+Calibration and abstention
+==============================================================================
+Temperature fitted on the 1573 validation clauses: T = 0.930 (sharpens under-confidence)
+Temperature scaling cannot change which class wins, so accuracy is identical
+before and after; only the claimed confidence moves.
+
+Held-out test contracts
+------------------------------------------------------------------------------
+                           before      after
+accuracy                   0.8836     0.8836
+mean confidence            0.8581     0.8820
+ECE (lower better)         0.0333     0.0183
+NLL (lower better)         0.4589     0.4494
+Brier (lower better)       0.1772     0.1766
+
+Mean confidence was 85.8% against 88.4% accuracy: the model understated itself by 2.5%, which is
+the opposite of the usual failure - most networks are over-confident.
+After scaling it claims 88.2%.
+
+The gain is real but small, because the model was already close to calibrated:
+ECE 0.0333 -> 0.0183 on test, while on validation it moved
+0.0144 -> 0.0209 - the wrong way. Temperature is fitted to
+minimise log likelihood, not ECE, so that trade is expected; NLL and Brier both
+improved on test. The honest summary is that calibration was worth checking and
+changes little, and that the abstention curve below is the useful part.
+
+Abstention: sending low-confidence clauses for review
+------------------------------------------------------------------------------
+Threshold 0.90, chosen as the most generous one reaching 95% accuracy on validation.
+
+threshold    kept   accuracy of kept  sent for review  of those, correct
+     0.30   99.3%             0.8875               11                  4
+     0.35   99.0%             0.8900               15                  4
+     0.40   98.3%             0.8927               25                  9
+     0.45   96.9%             0.9010               45                 15
+     0.50   95.2%             0.9071               70                 29
+     0.55   93.3%             0.9168               98                 41
+     0.60   91.3%             0.9262              128                 56
+     0.65   89.9%             0.9319              148                 67
+     0.70   88.0%             0.9412              177                 82
+     0.75   85.9%             0.9461              207                104
+     0.80   82.0%             0.9551              265                148
+     0.85   74.9%             0.9682              368                232
+     0.90   66.7%             0.9724              489                345  <- chosen
+     0.95   53.8%             0.9823              678                521
+
+At 0.90 on the test contracts: 66.7% of clauses keep a label and those are 97.2% accurate, against 88.4% if every clause is answered.
+489 clauses go for review, of which 345 would have been right anyway - that is the cost.
+
+The audit's own presence threshold is separate and set in config; this one only
+decides whether a clause is shown with a label or as 'needs review'.

@@ -1,0 +1,160 @@
+{
+  "temperature": 0.9299134093627612,
+  "fitted_on": "val.csv (1573 clauses)",
+  "abstain_threshold": 0.8999999999999999,
+  "target_accuracy": 0.95,
+  "val": {
+    "before": {
+      "accuracy": 0.8588684043229498,
+      "mean_confidence": 0.8550984859466553,
+      "ece": 0.014365099526785467,
+      "nll": 0.5406535267829895,
+      "brier": 0.2163371741771698
+    },
+    "after": {
+      "accuracy": 0.8588684043229498,
+      "mean_confidence": 0.8789334297180176,
+      "ece": 0.020899202118083646,
+      "nll": 0.5366089344024658,
+      "brier": 0.21725943684577942
+    }
+  },
+  "test": {
+    "before": {
+      "accuracy": 0.8835942818243703,
+      "mean_confidence": 0.8581340312957764,
+      "ece": 0.03328408476363407,
+      "nll": 0.45892980694770813,
+      "brier": 0.17720723152160645
+    },
+    "after": {
+      "accuracy": 0.8835942818243703,
+      "mean_confidence": 0.8819871544837952,
+      "ece": 0.018284283482030268,
+      "nll": 0.4494136869907379,
+      "brier": 0.17661048471927643
+    }
+  },
+  "test_at_threshold": {
+    "threshold": 0.8999999999999999,
+    "coverage": 0.6671204901293397,
+    "accuracy_kept": 0.9724489795918367,
+    "errors_kept": 27,
+    "sent_for_review": 489,
+    "correct_sent_for_review": 345
+  },
+  "risk_coverage_test": [
+    {
+      "threshold": 0.3,
+      "coverage": 0.9925119128658951,
+      "accuracy_kept": 0.887517146776406,
+      "errors_kept": 164,
+      "sent_for_review": 11,
+      "correct_sent_for_review": 4
+    },
+    {
+      "threshold": 0.35,
+      "coverage": 0.989788972089857,
+      "accuracy_kept": 0.889958734525447,
+      "errors_kept": 160,
+      "sent_for_review": 15,
+      "correct_sent_for_review": 4
+    },
+    {
+      "threshold": 0.39999999999999997,
+      "coverage": 0.9829816201497618,
+      "accuracy_kept": 0.8926592797783933,
+      "errors_kept": 155,
+      "sent_for_review": 25,
+      "correct_sent_for_review": 9
+    },
+    {
+      "threshold": 0.44999999999999996,
+      "coverage": 0.9693669162695712,
+      "accuracy_kept": 0.9009831460674157,
+      "errors_kept": 141,
+      "sent_for_review": 45,
+      "correct_sent_for_review": 15
+    },
+    {
+      "threshold": 0.49999999999999994,
+      "coverage": 0.9523485364193329,
+      "accuracy_kept": 0.9070764832022874,
+      "errors_kept": 130,
+      "sent_for_review": 70,
+      "correct_sent_for_review": 29
+    },
+    {
+      "threshold": 0.5499999999999999,
+      "coverage": 0.9332879509870661,
+      "accuracy_kept": 0.9168490153172867,
+      "errors_kept": 114,
+      "sent_for_review": 98,
+      "correct_sent_for_review": 41
+    },
+    {
+      "threshold": 0.5999999999999999,
+      "coverage": 0.9128658951667801,
+      "accuracy_kept": 0.9261744966442953,
+      "errors_kept": 99,
+      "sent_for_review": 128,
+      "correct_sent_for_review": 56
+    },
+    {
+      "threshold": 0.6499999999999999,
+      "coverage": 0.8992511912865895,
+      "accuracy_kept": 0.9318697956093869,
+      "errors_kept": 90,
+      "sent_for_review": 148,
+      "correct_sent_for_review": 67
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.8795098706603132,
+      "accuracy_kept": 0.9411764705882353,
+      "errors_kept": 76,
+      "sent_for_review": 177,
+      "correct_sent_for_review": 82
+    },
+    {
+      "threshold": 0.7499999999999999,
+      "coverage": 0.8590878148400273,
+      "accuracy_kept": 0.9461172741679873,
+      "errors_kept": 68,
+      "sent_for_review": 207,
+      "correct_sent_for_review": 104
+    },
+    {
+      "threshold": 0.7999999999999998,
+      "coverage": 0.8196051735874744,
+      "accuracy_kept": 0.9551495016611296,
+      "errors_kept": 54,
+      "sent_for_review": 265,
+      "correct_sent_for_review": 148
+    },
+    {
+      "threshold": 0.8499999999999999,
+      "coverage": 0.7494894486044928,
+      "accuracy_kept": 0.9682107175295186,
+      "errors_kept": 35,
+      "sent_for_review": 368,
+      "correct_sent_for_review": 232
+    },
+    {
+      "threshold": 0.8999999999999999,
+      "coverage": 0.6671204901293397,
+      "accuracy_kept": 0.9724489795918367,
+      "errors_kept": 27,
+      "sent_for_review": 489,
+      "correct_sent_for_review": 345
+    },
+    {
+      "threshold": 0.95,
+      "coverage": 0.5384615384615384,
+      "accuracy_kept": 0.9823008849557522,
+      "errors_kept": 14,
+      "sent_for_review": 678,
+      "correct_sent_for_review": 521
+    }
+  ]
+}

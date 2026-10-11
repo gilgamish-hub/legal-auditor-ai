@@ -14,6 +14,9 @@ RUN pip install --no-cache-dir --user -r requirements.txt
 
 COPY --chown=user src/ src/
 COPY --chown=user data/sample_contract.txt data/sample_contract.txt
+# The app reads the clause base rates and the measured detection metrics at runtime
+COPY --chown=user results/clause_base_rates.json results/clause_base_rates.json
+COPY --chown=user results/coverage_detection_metrics.json results/coverage_detection_metrics.json
 
 # The trained model is downloaded from the Hugging Face Hub when the app starts.
 # To use a local copy instead, mount it and set LEGAL_MODEL to its path.

@@ -1,0 +1,46 @@
+Fine-tuned LegalBERT vs a prompted LLM
+==============================================================================
+401 held-out test clauses (stratified), 20 classes, 1-shot prompting.
+
+                              accuracy  macro F1  weighted F1  s/clause  $/1k clauses
+------------------------------------------------------------------------------
+LegalBERT (fine-tuned, CPU)      0.873     0.859        0.872     0.182        0.0000
+openai/gpt-oss-120b              0.813     0.774        0.809     0.599        0.6457
+
+Answers that did not name a label: 0 (0.0%), counted as wrong.
+A stratified sample over-represents the rare classes, which are the hard ones, so
+both models score below their full-test-set numbers here. Both see the same clauses.
+Tokens: 421,076 in, 13,259 out at $0.59/M in and $0.79/M out.
+LLM latency: median 0.49s, p90 0.65s.
+
+The fine-tuned model runs on CPU with no API, which also matters for contracts
+that cannot be sent to a third party.
+
+Per class, the LLM:
+                             precision    recall  f1-score   support
+
+            Anti-Assignment       0.92      0.88      0.90        26
+               Audit Rights       0.90      0.97      0.93        29
+          Change Of Control       0.82      0.82      0.82        11
+        Covenant Not To Sue       1.00      0.25      0.40         8
+                Exclusivity       0.62      0.62      0.62        16
+              Governing Law       0.95      1.00      0.97        18
+               IP Ownership       0.64      0.88      0.74        16
+                  Insurance       1.00      0.96      0.98        26
+              License Grant       0.86      0.88      0.87        41
+    Limitation of Liability       0.92      0.79      0.85        29
+         Minimum Commitment       0.73      0.57      0.64        14
+                Non-Compete       0.67      0.89      0.76         9
+                      Other       0.66      0.75      0.70        61
+  Post-Termination Services       0.80      0.63      0.71        19
+     Revenue/Profit Sharing       0.81      0.87      0.84        15
+     Right of First Refusal       0.92      0.69      0.79        16
+           Term and Renewal       0.92      0.92      0.92        25
+Termination For Convenience       0.70      0.78      0.74         9
+         Volume Restriction       1.00      0.25      0.40         4
+          Warranty Duration       0.82      1.00      0.90         9
+
+                   accuracy                           0.81       401
+                  macro avg       0.83      0.77      0.77       401
+               weighted avg       0.83      0.81      0.81       401
+

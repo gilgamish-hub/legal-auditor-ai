@@ -1,21 +1,23 @@
-pandas
-numpy
-tqdm
-scikit-learn
+# Pinned to the versions the published results and the live demo were produced with.
+# Bump deliberately, then re-run: pytest && python -m src.eval.coverage_eval
+pandas==2.3.3
+numpy==2.4.2
+tqdm==4.67.3
+scikit-learn==1.8.0
 
 # NLP
-transformers
-datasets
-accelerate
+transformers==4.41.2
+datasets==4.7.0
+accelerate==1.13.0
 
-# PyTorch: the CPU build is enough for the app and much smaller
+# PyTorch: the CPU build is enough for the app and much smaller.
+# The specifier has no local version, so it resolves to 2.10.0+cpu from this index.
 --extra-index-url https://download.pytorch.org/whl/cpu
-torch
+torch==2.10.0
 
 # App
-streamlit
-matplotlib
+streamlit==1.55.0
 
 # PDF reading and report export
-pymupdf
-reportlab
+pymupdf==1.28.2
+reportlab==5.0.1

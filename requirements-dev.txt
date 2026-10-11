@@ -1,0 +1,8 @@
+# Needed to train and to test, not to run the app.
+# Install on top of requirements.txt.
+-r requirements.txt
+
+pytest==9.1.1
+
+# Only src/models/train_legalbert.py uses it, for the confusion matrix
+matplotlib==3.10.8

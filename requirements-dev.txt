@@ -1,8 +1,23 @@
-# Needed to train and to test, not to run the app.
+# Everything needed to rebuild the dataset, train, evaluate and test.
 # Install on top of requirements.txt.
 -r requirements.txt
 
-pytest==9.1.1
+# The exact versions the published results were produced with
+pandas==2.3.3
+numpy==2.4.2
+transformers==4.41.2
+torch==2.10.0
+streamlit==1.55.0
+pymupdf==1.28.2
+reportlab==5.0.1
 
-# Only src/models/train_legalbert.py uses it, for the confusion matrix
+# Training and evaluation only; the app never imports these
+tqdm==4.67.3
+scikit-learn==1.8.0
+datasets==4.7.0
+accelerate==1.13.0
 matplotlib==3.10.8
+scipy==1.17.1
+
+# Tests
+pytest==9.1.1

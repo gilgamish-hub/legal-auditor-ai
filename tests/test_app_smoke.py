@@ -4,6 +4,8 @@ This runs the real model, so it is the slowest test by far. Skip it with
 `pytest -m "not slow"` or when no trained model is reachable.
 """
 
+import pathlib
+
 import pytest
 
 pytest.importorskip("streamlit.testing.v1")
@@ -12,7 +14,9 @@ from streamlit.testing.v1 import AppTest
 
 pytestmark = pytest.mark.slow
 
-APP = "src/app.py"
+# Absolute: from Streamlit 1.65 a relative path is resolved against this test
+# file rather than the working directory
+APP = str(pathlib.Path(__file__).resolve().parent.parent / "src" / "app.py")
 TIMEOUT = 600
 
 
